@@ -53,7 +53,7 @@ class chemoModel:
         if np.any(time_since_applied > 0):
             active_time = time_since_applied[time_since_applied >= 0]
             ct_decay = np.exp(-self.beta * active_time)  # clearance term
-            ct_factor = (1.0 - self.ct_effect) * np.sum(ct_decay)  # 1 - surviving fraction
+            ct_factor = self.ct_effect * np.sum(ct_decay)
             return dl.Constant(ct_factor)
         else:
             return dl.Constant(0.0)
@@ -148,7 +148,7 @@ class FKPPTXVarf(FKPPVarf):
     def chemo(self, u, p, t):
         """Return the radiotherapy effect."""
         cteffect = dl.Constant(self.ctmodel.get_tx_factor(t))
-        return self.dt_inv * cteffect * u * p * self.dX
+        return cteffect * u * p * self.dX
 
     def __call__(self, u, u_old, m, p, t):
         d, k = ufl.split(m)

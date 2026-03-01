@@ -114,7 +114,7 @@ class TXFisherKPP(FisherKPP):
         self.RT_ALPHA = 0.025  # LQ model alpha radiosensitivity parameter [1/day]
         self.RT_ALPHA_BETA_RATIO = 10.0  # radiosensitivity parameter ratio
         self.CT_EFFECT = 0.9  # chemotherapy surviving fraction
-        self.CT_BETA = 24.0 / 1.8  # clearance rate of the chemotherapy [1/day]
+        self.CT_BETA = 24.0 * np.log(2) / 1.8  # clearance rate of the chemotherapy, computed from half-life [1/day]
 
     def _rt_timeline(self, start, end):
         """
